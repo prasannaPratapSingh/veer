@@ -4,9 +4,6 @@ import emailjs from '@emailjs/browser';
 import CaseStudy from './CaseStudy';
 import MouseFollower from './MouseFollower';
 import batmanImg from './assets/batman.png';
-import section2Img from './assets/section2.png';
-import section3Img from './assets/section3.png';
-import section4Img from './assets/section4.png';
 import r2rLogo from './assets/r2r_logo.png';
 import aboutImg from './assets/aboutme.png';
 import lastSectionImg from './assets/lasthomesection.png';
@@ -42,6 +39,7 @@ const Home = () => {
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [submitStatus, setSubmitStatus] = React.useState(null);
   const [activeSection, setActiveSection] = React.useState('home');
+  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const formRef = useRef();
 
   const sendEmail = (e) => {
@@ -112,54 +110,50 @@ const Home = () => {
             KARNVEER
           </a>
 
-          {/* Navigation */}
+          {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-10">
-            <a
-              href="#home"
-              className={`font-sans text-xs font-bold tracking-[0.2em] relative transition-colors duration-300 ${activeSection === 'home'
-                ? 'text-brand-red after:content-[""] after:absolute after:-bottom-1.5 after:left-0 after:w-full after:h-[2px] after:bg-brand-red'
-                : 'text-neutral-400 hover:text-white'
-                }`}
-            >
-              HOME
-            </a>
-            <a
-              href="#work"
-              className={`font-sans text-xs font-bold tracking-[0.2em] relative transition-colors duration-300 ${activeSection === 'work'
-                ? 'text-brand-red after:content-[""] after:absolute after:-bottom-1.5 after:left-0 after:w-full after:h-[2px] after:bg-brand-red'
-                : 'text-neutral-400 hover:text-white'
-                }`}
-            >
-              WORK
-            </a>
-            <a
-              href="#about"
-              className={`font-sans text-xs font-bold tracking-[0.2em] relative transition-colors duration-300 ${activeSection === 'about'
-                ? 'text-brand-red after:content-[""] after:absolute after:-bottom-1.5 after:left-0 after:w-full after:h-[2px] after:bg-brand-red'
-                : 'text-neutral-400 hover:text-white'
-                }`}
-            >
-              ABOUT
-            </a>
-            <a
-              href="/Karnveer_Dixit_Resume_Updated.pdf"
-              download="Karnveer_Dixit_Resume_Updated.pdf"
-              className="font-sans text-xs font-bold tracking-[0.2em] text-neutral-400 hover:text-white transition-colors duration-300"
-            >
-              RESUME
-            </a>
+            <a href="#home" className={`font-sans text-xs font-bold tracking-[0.2em] relative transition-colors duration-300 ${activeSection === 'home' ? 'text-brand-red after:content-[""] after:absolute after:-bottom-1.5 after:left-0 after:w-full after:h-[2px] after:bg-brand-red' : 'text-neutral-400 hover:text-white'}`}>HOME</a>
+            <a href="#work" className={`font-sans text-xs font-bold tracking-[0.2em] relative transition-colors duration-300 ${activeSection === 'work' ? 'text-brand-red after:content-[""] after:absolute after:-bottom-1.5 after:left-0 after:w-full after:h-[2px] after:bg-brand-red' : 'text-neutral-400 hover:text-white'}`}>WORK</a>
+            <a href="#about" className={`font-sans text-xs font-bold tracking-[0.2em] relative transition-colors duration-300 ${activeSection === 'about' ? 'text-brand-red after:content-[""] after:absolute after:-bottom-1.5 after:left-0 after:w-full after:h-[2px] after:bg-brand-red' : 'text-neutral-400 hover:text-white'}`}>ABOUT</a>
+            <a href="/Karnveer_Dixit_Resume_Updated.pdf" download="Karnveer_Dixit_Resume_Updated.pdf" className="font-sans text-xs font-bold tracking-[0.2em] text-neutral-400 hover:text-white transition-colors duration-300">RESUME</a>
           </nav>
 
-          {/* Contact Me CTA */}
-          <div>
-            <a
-              href="#connect"
-              className="font-sans text-xs font-bold tracking-[0.15em] bg-brand-red hover:bg-[#ff1a1a] text-white px-6 py-3 rounded-none flex items-center gap-2 transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg shadow-brand-red/20"
-            >
+          {/* Desktop CTA */}
+          <a href="#connect" className="hidden md:flex font-sans text-xs font-bold tracking-[0.15em] bg-brand-red hover:bg-[#ff1a1a] text-white px-6 py-3 rounded-none items-center gap-2 transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg shadow-brand-red/20">
+            CONTACT ME <span className="text-sm">→</span>
+          </a>
+
+          {/* Mobile Hamburger */}
+          <button
+            className="md:hidden flex flex-col justify-center items-center gap-[5px] w-8 h-8 z-50"
+            onClick={() => setMobileMenuOpen(v => !v)}
+            aria-label="Toggle menu"
+          >
+            <span className={`block w-6 h-[2px] bg-white transition-all duration-300 origin-center ${mobileMenuOpen ? 'rotate-45 translate-y-[7px]' : ''}`}></span>
+            <span className={`block w-6 h-[2px] bg-white transition-all duration-300 ${mobileMenuOpen ? 'opacity-0 scale-x-0' : ''}`}></span>
+            <span className={`block w-6 h-[2px] bg-white transition-all duration-300 origin-center ${mobileMenuOpen ? '-rotate-45 -translate-y-[7px]' : ''}`}></span>
+          </button>
+        </div>
+
+        {/* Mobile Menu Drawer */}
+        {mobileMenuOpen && (
+          <div className="md:hidden bg-black/95 backdrop-blur-md border-t border-neutral-900/60 px-6 py-8 flex flex-col gap-6">
+            {[['#home', 'HOME'], ['#work', 'WORK'], ['#about', 'ABOUT']].map(([href, label]) => (
+              <a key={label} href={href} onClick={() => setMobileMenuOpen(false)}
+                className="font-sans text-sm font-bold tracking-[0.2em] text-neutral-300 hover:text-brand-red transition-colors duration-200">
+                {label}
+              </a>
+            ))}
+            <a href="/Karnveer_Dixit_Resume_Updated.pdf" download onClick={() => setMobileMenuOpen(false)}
+              className="font-sans text-sm font-bold tracking-[0.2em] text-neutral-300 hover:text-brand-red transition-colors duration-200">
+              RESUME
+            </a>
+            <a href="#connect" onClick={() => setMobileMenuOpen(false)}
+              className="font-sans text-xs font-bold tracking-[0.15em] bg-brand-red text-white px-6 py-3 flex items-center gap-2 w-fit mt-2">
               CONTACT ME <span className="text-sm">→</span>
             </a>
           </div>
-        </div>
+        )}
       </header>
 
       {/* SECTION 1: HERO */}
@@ -266,7 +260,7 @@ const Home = () => {
       <section id="work" className="relative py-24 sm:py-32 max-w-7xl mx-auto px-6 z-20 scroll-mt-24">
 
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between w-full mb-16 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between w-full mb-20 gap-6">
           <div className="relative">
             <div className="flex items-center gap-3 mb-3">
               <span className="w-10 h-[1.5px] bg-brand-red inline-block"></span>
@@ -288,128 +282,138 @@ const Home = () => {
           </div>
         </div>
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-24">
+        {/* Projects List */}
+        <div className="flex flex-col divide-y divide-neutral-900">
 
-          {/* Left Large Project Card: Pharmacist Shubham */}
-          <div
-            onClick={() => setModalOpen(true)}
-            className="cursor-pointer lg:col-span-7 bg-[#050505] border border-neutral-900 rounded-none overflow-hidden relative group hover:border-brand-red/40 transition-all duration-300 flex flex-col justify-between h-[380px] sm:h-[480px] lg:h-[600px] p-6 sm:p-8"
-          >
-            {/* Background Image */}
-            <div className="absolute inset-0 z-0 opacity-35 group-hover:opacity-55 group-hover:scale-[1.01] transition-all duration-700 pointer-events-none">
+          {/* Project 2: s.e.h.a.t Healthcare */}
+          <div className="group flex flex-col lg:flex-row gap-8 lg:gap-25 items-center py-16 hover:bg-neutral-950/40 transition-colors duration-300 px-2 relative">
+            <Link to="/sehat" className="absolute inset-0 z-0" aria-label="View s.e.h.a.t case study" />
+            {/* Image */}
+            <div className="w-full lg:w-[52%] shrink-0 aspect-[16/10] overflow-hidden rounded-2xl border border-neutral-900 group-hover:border-brand-red/30 transition-all duration-500 relative">
               <img
-                src={section2Img}
-                alt="Pharmacist Shubham Mockup"
-                className="w-full h-full object-cover object-center"
+                src="/sehat.png"
+                alt="s.e.h.a.t Healthcare"
+                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent"></div>
-            </div>
-
-            {/* Year */}
-            <span className="text-brand-red text-xs font-bold tracking-[0.2em] z-10">2026</span>
-
-            {/* Project Details */}
-            <div className="z-10 mt-auto">
-              <h3 className="font-bebas text-3xl sm:text-4xl lg:text-[2.75rem] text-white tracking-wider mb-4 leading-none">
-                PHARMACIST SHUBHAM
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {["UX/UI DESIGN", "RESEARCH", "DESIGN SYSTEM", "PROTOTYPING"].map((tag) => (
-                  <span key={tag} className="text-[10px] font-sans font-bold tracking-widest text-neutral-400 border border-neutral-800/80 bg-black/50 px-3 py-1.5 rounded-none">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column Stacked Cards */}
-          <div className="lg:col-span-5 flex flex-col gap-8">
-
-            {/* Top Card: s.e.h.a.t Healthcare */}
-            <div className="block text-left bg-[#050505] border border-neutral-900 rounded-none h-[286px] p-6 sm:p-8 flex items-center justify-between overflow-hidden relative group hover:border-brand-red/40 transition-all duration-300">
-              {/* Invisible clickable overlay to navigate to /sehat */}
-              <Link to="/sehat" className="absolute inset-0 z-10" aria-label="View s.e.h.a.t Healthcare Case Study"></Link>
-
-              <div className="flex flex-col justify-between h-full z-20 max-w-[62%] pointer-events-none">
-                <span className="text-brand-red text-xs font-bold tracking-[0.2em]">2026</span>
-
-                <div className="mt-auto">
-                  <h3 className="font-bebas text-2xl sm:text-3xl lg:text-[2rem] text-white tracking-wider mb-2.5 leading-none">
-                    s.e.h.a.t HEALTHCARE
-                  </h3>
-                  <div className="flex flex-wrap gap-2">
-                    {["UI DESIGN", "DESIGN SYSTEM"].map((tag) => (
-                      <span key={tag} className="text-[10px] font-sans font-bold tracking-widest text-neutral-400 border border-neutral-800/80 bg-black/50 px-3 py-1.5 rounded-none">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Blinking Live Link Button - Positioned absolutely at the right end */}
+              {/* Live badge */}
               <a
                 href="https://play.google.com/store/apps/details?id=com.sehat.health.app"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="absolute top-6 sm:top-8 right-6 sm:right-8 z-30 pointer-events-auto inline-flex items-center gap-2 text-[8px] font-sans font-bold tracking-[0.15em] text-white bg-brand-red/10 border border-brand-red/35 hover:bg-brand-red hover:border-brand-red hover:text-white px-3 py-1.5 transition-all duration-300 w-fit cursor-pointer shadow-md shadow-brand-red/5 hover:scale-[1.03] active:scale-[0.98]"
+                className="absolute top-4 left-4 z-10 inline-flex items-center gap-2 text-[9px] font-sans font-bold tracking-[0.15em] text-white bg-brand-red/15 border border-brand-red/40 hover:bg-brand-red hover:border-brand-red px-3 py-1.5 transition-all duration-300 cursor-pointer"
               >
                 <span className="relative flex h-1.5 w-1.5">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-red opacity-85"></span>
                   <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-brand-red"></span>
                 </span>
-                <span>LIVE APP</span>
+                LIVE APP
               </a>
-              {/* Right side Phone Mockup */}
-              <div className="w-[120px] sm:w-[150px] h-[90%] flex justify-end items-end absolute right-4 bottom-0 pointer-events-none group-hover:scale-105 transition-transform duration-500 z-10">
-                <img
-                  src={section3Img}
-                  alt="s.e.h.a.t Healthcare Mockup"
-                  className="h-full w-auto object-contain object-bottom"
-                />
+            </div>
+            {/* Info */}
+            <div className="flex flex-col gap-5">
+              <div>
+                <h3 className="font-bebas text-4xl sm:text-5xl text-white tracking-wider leading-none mb-3">
+                  s.e.h.a.t HEALTHCARE
+                </h3>
+                <p className="font-sans text-neutral-400 text-sm sm:text-base leading-relaxed max-w-md">
+                  A live healthcare app on the Play Store that helps patients manage appointments, medical summaries, and emergency SOS designed end-to-end from research to launch.
+                </p>
+              </div>
+              <p className="font-sans text-xs text-neutral-600 italic tracking-wide">
+                2026 &nbsp;|&nbsp; UI Design
+              </p>
+              <div className="flex flex-wrap gap-x-4 gap-y-2 items-center font-sans text-sm font-bold text-neutral-300">
+                {["UI DESIGN", "DESIGN SYSTEM"].map((tag, i, arr) => (
+                  <React.Fragment key={tag}>
+                    <span>{tag}</span>
+                    {i < arr.length - 1 && <span className="text-brand-red">|</span>}
+                  </React.Fragment>
+                ))}
               </div>
             </div>
-
-            {/* Bottom Card: Loyalty Rewards */}
-            <div
-              onClick={() => setModalOpen(true)}
-              className="cursor-pointer bg-[#050505] border border-neutral-900 rounded-none h-[286px] p-6 sm:p-8 overflow-hidden relative group hover:border-brand-red/40 transition-all duration-300 flex flex-col justify-between"
-            >
-              {/* Background Mockup Image */}
-              <div className="absolute inset-0 z-0 opacity-30 group-hover:opacity-50 group-hover:scale-[1.01] transition-all duration-700 pointer-events-none">
-                <img
-                  src={section4Img}
-                  alt="Loyalty Rewards Mockup"
-                  className="w-full h-full object-cover object-center"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
-              </div>
-
-              <div className="flex flex-col justify-between h-full z-10 w-full">
-                <span className="text-brand-red text-xs font-bold tracking-[0.2em] mb-auto">2025</span>
-                <div>
-                  <h3 className="font-bebas text-2xl sm:text-3xl lg:text-[2rem] text-white tracking-wider mb-4 leading-none">
-                    LOYALTY REWRADS
-                  </h3>
-                  <div className="flex flex-wrap gap-2">
-                    {["UI DESIGN", "RESEARCH"].map((tag) => (
-                      <span key={tag} className="text-[10px] font-sans font-bold tracking-widest text-neutral-400 border border-neutral-800/80 bg-black/50 px-3 py-1.5 rounded-none">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-
           </div>
+
+          {/* Project 1: Pharmacist Shubham */}
+          <div
+            onClick={() => setModalOpen(true)}
+            className="cursor-pointer group flex flex-col lg:flex-row gap-8 lg:gap-25 items-center py-16 hover:bg-neutral-950/40 transition-colors duration-300 px-2"
+          >
+            {/* Image */}
+            <div className="w-full lg:w-[52%] shrink-0 aspect-[16/10] overflow-hidden rounded-2xl border border-neutral-900 group-hover:border-brand-red/30 transition-all duration-500">
+              <img
+                src="/pharmacist.png"
+                alt="Pharmacist Shubham"
+                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
+              />
+            </div>
+            {/* Info */}
+            <div className="flex flex-col gap-5">
+              <div>
+                <h3 className="font-bebas text-4xl sm:text-5xl text-white tracking-wider leading-none mb-3">
+                  PHARMACIST SHUBHAM
+                </h3>
+                <p className="font-sans text-neutral-400 text-sm sm:text-base leading-relaxed max-w-md">
+                  An LMS platform built for pharmacy students preparing for government exams featuring structured courses, mock tests, and progress tracking to simplify exam readiness.
+                </p>
+              </div>
+              <p className="font-sans text-xs text-neutral-600 italic tracking-wide">
+                2026 &nbsp;|&nbsp; LMS · EdTech
+              </p>
+              <div className="flex flex-wrap gap-x-4 gap-y-2 items-center font-sans text-sm font-bold text-neutral-300">
+                {["UX RESEARCH", "UI DESIGN", "DESIGN SYSTEM", "PROTOTYPING"].map((tag, i, arr) => (
+                  <React.Fragment key={tag}>
+                    <span>{tag}</span>
+                    {i < arr.length - 1 && <span className="text-brand-red">|</span>}
+                  </React.Fragment>
+                ))}
+              </div>
+            </div>
+          </div>
+
+
+
+          {/* Project 3: Loyalty Rewards */}
+          <div
+            onClick={() => setModalOpen(true)}
+            className="cursor-pointer group flex flex-col lg:flex-row gap-8 lg:gap-25 items-center py-16 hover:bg-neutral-950/40 transition-colors duration-300 px-2"
+          >
+            {/* Image */}
+            <div className="w-full lg:w-[52%] shrink-0 aspect-[16/10] overflow-hidden rounded-2xl border border-neutral-900 group-hover:border-brand-red/30 transition-all duration-500">
+              <img
+                src="/loyalty.png"
+                alt="Loyalty Rewards"
+                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
+              />
+            </div>
+            {/* Info */}
+            <div className="flex flex-col gap-5">
+              <div>
+                <h3 className="font-bebas text-4xl sm:text-5xl text-white tracking-wider leading-none mb-3">
+                  LOYALTY REWARDS
+                </h3>
+                <p className="font-sans text-neutral-400 text-sm sm:text-base leading-relaxed max-w-md">
+                  A reward and loyalty platform designed to boost customer retention through points, tiers, and personalised offer experiences for retail brands.
+                </p>
+              </div>
+              <p className="font-sans text-xs text-neutral-600 italic tracking-wide">
+                2025 &nbsp;|&nbsp; UI Design
+              </p>
+              <div className="flex flex-wrap gap-x-4 gap-y-2 items-center font-sans text-sm font-bold text-neutral-300">
+                {["UI DESIGN", "RESEARCH"].map((tag, i, arr) => (
+                  <React.Fragment key={tag}>
+                    <span>{tag}</span>
+                    {i < arr.length - 1 && <span className="text-brand-red">|</span>}
+                  </React.Fragment>
+                ))}
+              </div>
+            </div>
+          </div>
+
         </div>
 
         {/* Internship Experience Row */}
-        <div className="border-t border-neutral-900/60 pt-16 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <div className="border-t border-neutral-900/60 pt-16 mt-8 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
 
           {/* Left side details */}
           <div className="md:col-span-5 flex flex-col gap-4">
@@ -544,6 +548,49 @@ const Home = () => {
             </div>
           </div>
 
+        </div>
+      </section>
+
+      {/* GALLERY SECTION */}
+      <section className="relative py-16 border-t border-neutral-900/60 bg-black z-20 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 mb-10">
+          <div className="flex items-center gap-3 mb-2">
+            <span className="w-10 h-[1.5px] bg-brand-red inline-block"></span>
+            <span className="font-sans text-xs font-semibold tracking-[0.25em] text-brand-red">GALLERY</span>
+          </div>
+          <h2 className="font-bebas text-5xl sm:text-6xl text-white leading-none">MOMENTS</h2>
+        </div>
+
+        {/* Marquee track */}
+        <div className="flex overflow-hidden select-none">
+          <div className="flex animate-gallery-marquee gap-4 w-max">
+            {[...Array(2)].map((_, setIdx) => (
+              <div key={setIdx} className="flex gap-4" aria-hidden={setIdx === 1 ? true : undefined}>
+                {[
+                  "image.png",
+                  "image copy.png",
+                  "image copy 2.png",
+                  "image copy 4.png",
+                  "image copy 5.png",
+                  "image copy 7.png",
+                  "image copy 8.png",
+                  "forest.jpeg",
+                  "image copy 9.png",
+                ].map((name) => (
+                  <div
+                    key={name}
+                    className="relative shrink-0 w-80 h-80 overflow-hidden group/img"
+                  >
+                    <img
+                      src={`/gallery/${encodeURIComponent(name)}`}
+                      alt={name}
+                      className="w-full h-full object-cover grayscale group-hover/img:grayscale-0 transition-all duration-500"
+                    />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

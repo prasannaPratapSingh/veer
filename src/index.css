@@ -60,6 +60,16 @@ html {
   background: #333;
 }
 
+/* Gallery marquee (right to left) */
+@keyframes gallery-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-gallery-marquee {
+  animation: gallery-marquee 30s linear infinite;
+}
+
 /* Modal Entrance Animations */
 @keyframes backdropFadeIn {
   from {
