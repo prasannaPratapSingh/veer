@@ -223,7 +223,7 @@ const CaseStudy = () => {
       name: "ARJUN RAO",
       age: "28",
       tagline: "SOFTWARE ENGINEER, BENGALURU",
-      quote: "I want a single app that handles everything — I don't have time to manage five different health apps.",
+      quote: "I want a single app that handles everything I don't have time to manage five different health apps.",
       threats: ["COMPLEX LAB REPORTS", "MULTIPLE APPS", "NO EMERGENCY SUPPORT"],
       arsenal: ["AI SUMMARIES", "DOCTOR BOOKING", "ACCIDENT REPORTING"],
       initial: "AR"
@@ -232,7 +232,7 @@ const CaseStudy = () => {
       name: "PRIYA DESAI",
       age: "42",
       tagline: "WORKING MOTHER, PUNE",
-      quote: "I manage health for my whole family — I need peace of mind, not more stress.",
+      quote: "I manage health for my whole family I need peace of mind, not more stress.",
       threats: ["NO FAMILY PROFILES", "HARD TO TRACK RECORDS", "CONFUSING INTERFACES"],
       arsenal: ["FAMILY PLANS", "HEALTH CHECKUPS", "COMMUNITY"],
       initial: "PD"
@@ -280,28 +280,28 @@ const CaseStudy = () => {
     {
       num: "02",
       title: "SAFETY NET FIRST",
-      desc: "Emergency SOS and accident reporting are first-class — never buried in settings."
+      desc: "Emergency SOS and accident reporting are first-class never buried in settings."
     },
     {
       num: "03",
       title: "ONE ECOSYSTEM",
-      desc: "Appointments, reports, checkups, community — one app, one profile, zero switching."
+      desc: "Appointments, reports, checkups, community one app, one profile, zero switching."
     },
     {
       num: "04",
       title: "ACCESSIBLE BY DEFAULT",
-      desc: "Large targets, clear hierarchy, bottom-anchored nav — for every user, every situation."
+      desc: "Large targets, clear hierarchy, bottom-anchored nav for every user, every situation."
     }
   ];
 
   const differentiators = [
     {
       title: "AI MEDICAL SUMMARIES",
-      desc: "Competitors show reports. s.e.h.a.t explains them — plain language, action steps."
+      desc: "Competitors show reports. s.e.h.a.t explains them plain language, action steps."
     },
     {
       title: "ACCIDENT REPORTING",
-      desc: "Report your own emergency or nearby accidents — zero competitors offer this civic feature."
+      desc: "Report your own emergency or nearby accidents zero competitors offer this civic feature."
     },
     {
       title: "COMMUNITY + MEMBERSHIP",
@@ -653,7 +653,7 @@ const CaseStudy = () => {
         {/* Quote Block */}
         <div className="border-l-4 border-brand-red pl-6 py-3 my-12 max-w-4xl">
           <p className="font-bebas text-xl sm:text-2xl md:text-3xl text-white tracking-wide leading-snug uppercase">
-            "COMPETITORS HAVE DIGITISED HEALTHCARE ACCESS — BUT THEY HAVEN'T MADE HEALTHCARE{" "}
+            "COMPETITORS HAVE DIGITISED HEALTHCARE ACCESS BUT THEY HAVEN'T MADE HEALTHCARE{" "}
             <span className="text-brand-red">HUMAN.</span>{" "}
             THEY OPTIMISE FOR TRANSACTIONS, NOT FOR THE PERSON IN CRISIS AT 2 AM."
           </p>
@@ -753,7 +753,7 @@ const CaseStudy = () => {
           <span className="text-brand-red block">ONE APP FOR ALL OF THEM.</span>
         </h2>
         <p className="font-sans text-neutral-400 text-sm sm:text-base mb-14 max-w-xl leading-relaxed">
-          s.e.h.a.t is designed for the full spectrum of Indian healthcare users — from the digital-native millennial to the elderly parent managing chronic conditions.
+          s.e.h.a.t is designed for the full spectrum of Indian healthcare users from the digital-native millennial to the elderly parent managing chronic conditions.
         </p>
 
         {/* Persona Grid */}
@@ -829,7 +829,7 @@ const CaseStudy = () => {
           <span className="text-brand-red block">SAID AND DID.</span>
         </h2>
         <p className="font-sans text-neutral-400 text-sm sm:text-base mb-14 max-w-xl leading-relaxed">
-          12 user interviews, competitive analysis of Practo/PharmEasy/mFine, contextual observation. Five themes emerged — each a direct design input.
+          12 user interviews, competitive analysis of Practo/PharmEasy/mFine, contextual observation. Five themes emerged each a direct design input.
         </p>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
