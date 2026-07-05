@@ -144,7 +144,7 @@ const Home = () => {
                 {label}
               </a>
             ))}
-            <a href="/Karnveer_Dixit_Resume_Updated.pdf" download onClick={() => setMobileMenuOpen(false)}
+            <a href="/Karnveer_Dixit_Resume.pdf" download onClick={() => setMobileMenuOpen(false)}
               className="font-sans text-sm font-bold tracking-[0.2em] text-neutral-300 hover:text-brand-red transition-colors duration-200">
               RESUME
             </a>
@@ -511,9 +511,6 @@ const Home = () => {
                 <p className="font-bebas text-xl sm:text-2xl lg:text-3xl text-white tracking-wide leading-tight uppercase">
                   "IT'S NOT WHO I AM UNDERNEATH, BUT WHAT I DO THAT DEFINES ME."
                 </p>
-                <p className="font-sans text-[9px] font-bold tracking-[0.2em] text-neutral-500 uppercase mt-3">
-                  , BATMAN, THE DARK KNIGHT
-                </p>
               </div>
 
             </div>
@@ -677,7 +674,7 @@ const Home = () => {
                   Karnveer Dixit
                 </a>
                 <a
-                  href="https://www.instagram.com/_karn.ux?igsh=MXh3MjZua2NxMTU1eA=="
+                  href="https://www.instagram.com/karn.dzn"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-sans text-sm sm:text-base font-bold text-white hover:text-brand-red transition-colors duration-300 inline-flex items-center"
@@ -687,7 +684,7 @@ const Home = () => {
                     <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
                     <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
                   </svg>
-                  @_karn.ux
+                  @karn.dzn
                 </a>
               </div>
             </div>

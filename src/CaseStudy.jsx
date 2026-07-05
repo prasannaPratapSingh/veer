@@ -645,7 +645,7 @@ const CaseStudy = () => {
         </div>
 
         {/* Headline */}
-        <h2 className="font-bebas text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-white tracking-wide leading-[0.92] mb-10 max-w-4xl">
+        <h2 className="font-bebas text-5xl sm:text-6xl md:text-7xl  text-white tracking-wide leading-[0.92] mb-10 max-w-4xl">
           INDIA'S HEALTHCARE APPS ARE SOLVING THE{" "}
           <span className="text-brand-red">WRONG PROBLEMS.</span>
         </h2>
@@ -961,7 +961,7 @@ const CaseStudy = () => {
           <div className="flex-grow h-[1px] bg-neutral-900/60"></div>
         </div>
 
-        <h2 className="font-bebas text-6xl sm:text-7xl md:text-8xl text-white tracking-wider mb-16 uppercase leading-none">
+        <h2 className="font-bebas text-5xl sm:text-7xl text-white tracking-wider mb-16 uppercase leading-none">
           EVERY DECISION HAD <span className="text-brand-red">A REASON.</span>
         </h2>
 
@@ -1022,7 +1022,7 @@ const CaseStudy = () => {
           <div className="flex-grow h-[1px] bg-neutral-900/60"></div>
         </div>
 
-        <h2 className="font-bebas text-6xl sm:text-7xl md:text-8xl text-white tracking-wider mb-16 uppercase leading-[0.9]">
+        <h2 className="font-bebas text-5xl sm:text-7xl -white tracking-wider mb-16 uppercase leading-[0.9]">
           COLORS THAT COMMUNICATE.<br />
           <span className="text-brand-red">TYPE THAT TRUSTS.</span>
         </h2>
@@ -1088,7 +1088,7 @@ const CaseStudy = () => {
           <div className="flex-grow h-[1px] bg-neutral-900/60"></div>
         </div>
 
-        <h2 className="font-bebas text-6xl sm:text-7xl md:text-8xl text-white tracking-wider mb-6 uppercase leading-[0.9]">
+        <h2 className="font-bebas text-6xl sm:text-7xl text-white tracking-wider mb-6 uppercase leading-[0.9]">
           A DAY IN THE LIFE OF<br />
           <span className="text-brand-red">A s.e.h.a.t USER.</span>
         </h2>
@@ -1179,7 +1179,7 @@ const CaseStudy = () => {
           <div className="flex-grow h-[1px] bg-neutral-900/60"></div>
         </div>
 
-        <h2 className="font-bebas text-6xl sm:text-7xl md:text-8xl text-white tracking-wider mb-6 uppercase leading-[0.9]">
+        <h2 className="font-bebas text-6xl sm:text-7xl text-white tracking-wider mb-6 uppercase leading-[0.9]">
           THE HARD CALLS<br />
           <span className="text-brand-red">NO ONE TALKS ABOUT.</span>
         </h2>
@@ -1256,7 +1256,7 @@ const CaseStudy = () => {
           <div className="flex-grow h-[1px] bg-neutral-900/60"></div>
         </div>
 
-        <h2 className="font-bebas text-6xl sm:text-7xl md:text-8xl text-white tracking-wider mb-6 uppercase leading-[0.9]">
+        <h2 className="font-bebas text-6xl sm:text-7xl text-white tracking-wider mb-6 uppercase leading-[0.9]">
           WHAT GOOD DESIGN<br />
           <span className="text-brand-red">LOOKS LIKE IN NUMBERS.</span>
         </h2>
@@ -1322,7 +1322,7 @@ const CaseStudy = () => {
           <div className="flex-grow h-[1px] bg-neutral-900/60"></div>
         </div>
 
-        <h2 className="font-bebas text-6xl sm:text-7xl md:text-8xl text-white tracking-wider mb-16 uppercase leading-[0.9]">
+        <h2 className="font-bebas text-6xl sm:text-7xl text-white tracking-wider mb-16 uppercase leading-[0.9]">
           VERSION 1 WAS THE<br />
           <span className="text-brand-red">BEGINNING, NOT THE DESTINATION.</span>
         </h2>
