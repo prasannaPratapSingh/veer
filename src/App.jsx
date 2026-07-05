@@ -287,9 +287,8 @@ const Home = () => {
 
           {/* Project 2: s.e.h.a.t Healthcare */}
           <div className="group flex flex-col lg:flex-row gap-8 lg:gap-25 items-center py-16 hover:bg-neutral-950/40 transition-colors duration-300 px-2 relative">
-            <Link to="/sehat" className="absolute inset-0 z-0" aria-label="View s.e.h.a.t case study" />
             {/* Image */}
-            <div className="w-full lg:w-[52%] shrink-0 aspect-[16/10] overflow-hidden rounded-2xl border border-neutral-900 group-hover:border-brand-red/30 transition-all duration-500 relative">
+            <Link to="/sehat" className="w-full lg:w-[52%] shrink-0 aspect-[16/10] overflow-hidden rounded-2xl border border-neutral-900 group-hover:border-brand-red/30 transition-all duration-500 relative block z-10">
               <img
                 src="/sehat.png"
                 alt="s.e.h.a.t Healthcare"
@@ -309,7 +308,7 @@ const Home = () => {
                 </span>
                 LIVE APP
               </a>
-            </div>
+            </Link>
             {/* Info */}
             <div className="flex flex-col gap-5">
               <div>
@@ -324,7 +323,7 @@ const Home = () => {
                 2026 &nbsp;|&nbsp; Healthcare App
               </p>
               <div className="flex flex-wrap gap-x-4 gap-y-2 items-center font-sans text-sm font-bold text-neutral-300">
-                {["UI DESIGN", "UX RESEARCH","DESIGN SYSTEM"].map((tag, i, arr) => (
+                {["UI DESIGN", "UX RESEARCH", "DESIGN SYSTEM"].map((tag, i, arr) => (
                   <React.Fragment key={tag}>
                     <span>{tag}</span>
                     {i < arr.length - 1 && <span className="text-brand-red">|</span>}

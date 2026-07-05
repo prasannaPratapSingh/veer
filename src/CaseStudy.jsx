@@ -602,7 +602,7 @@ const CaseStudy = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div className="lg:col-span-7">
             <span className="text-brand-red text-xs font-bold tracking-[0.2em] mb-3 block">01 / PROJECT OVERVIEW</span>
-            <h2 className="font-bebas text-4xl sm:text-5xl text-white tracking-wider mb-6">WHAT IS s.e.h.a.t?</h2>
+            <h2 className="font-bebas text-5xl sm:text-7xl text-white tracking-wider mb-6">WHAT IS s.e.h.a.t?</h2>
             <div className="font-sans text-neutral-400 text-sm sm:text-base leading-relaxed space-y-6">
               <p>
                 <strong className="text-white font-semibold">s.e.h.a.t</strong> (Hindi for "health") is a comprehensive healthcare mobile application built for the modern Indian user , one who navigates a fragmented, often confusing health ecosystem every single day.
