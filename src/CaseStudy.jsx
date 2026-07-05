@@ -1504,7 +1504,7 @@ const CaseStudy = () => {
                   Karnveer Dixit
                 </a>
                 <a 
-                  href="https://www.instagram.com/_karn.ux?igsh=MXh3MjZua2NxMTU1eA==" 
+                  href="https://www.instagram.com/karn.dzn"
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="font-sans text-sm sm:text-base font-bold text-white hover:text-brand-red transition-colors duration-300 inline-flex items-center"
@@ -1514,7 +1514,7 @@ const CaseStudy = () => {
                     <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
                     <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
                   </svg>
-                  @_karn.ux
+                  @karn.dzn
                 </a>
               </div>
             </div>
