@@ -221,18 +221,20 @@ const CaseStudy = () => {
   const personas = [
     {
       name: "ARJUN RAO",
-      age: "26",
-      tagline: "BEREAVED ONCE, BENGALURU",
-      quote: "I want a single app that handles everything , I don't have time to manage five different health apps.",
-      targets: ["SIMPLIFIED RECORDS", "QUICK DOCTOR BOOKING", "AMBULANCE TRACKING"],
+      age: "28",
+      tagline: "SOFTWARE ENGINEER, BENGALURU",
+      quote: "I want a single app that handles everything — I don't have time to manage five different health apps.",
+      threats: ["COMPLEX LAB REPORTS", "MULTIPLE APPS", "NO EMERGENCY SUPPORT"],
+      arsenal: ["AI SUMMARIES", "DOCTOR BOOKING", "ACCIDENT REPORTING"],
       initial: "AR"
     },
     {
       name: "PRIYA DESAI",
-      age: "40",
+      age: "42",
       tagline: "WORKING MOTHER, PUNE",
-      quote: "I manage health for my whole family , I need peace of mind, not more stress.",
-      targets: ["FAMILY ACCOUNTS", "PREVENTATIVE CARE", "HEALTH DOSSIER"],
+      quote: "I manage health for my whole family — I need peace of mind, not more stress.",
+      threats: ["NO FAMILY PROFILES", "HARD TO TRACK RECORDS", "CONFUSING INTERFACES"],
+      arsenal: ["FAMILY PLANS", "HEALTH CHECKUPS", "COMMUNITY"],
       initial: "PD"
     },
     {
@@ -240,7 +242,8 @@ const CaseStudy = () => {
       age: "67",
       tagline: "RETIRED TEACHER, JAIPUR",
       quote: "I want to understand my own health results without always calling my son to explain them.",
-      targets: ["LARGE TARGETS", "ACCESSIBLE UI", "VOICE HELP"],
+      threats: ["SMALL TEXT & ICONS", "MEDICAL JARGON", "NO SOS BUTTON"],
+      arsenal: ["AI SUMMARIES", "EMERGENCY SOS", "CARE CENTERS"],
       initial: "RK"
     }
   ];
@@ -272,22 +275,37 @@ const CaseStudy = () => {
     {
       num: "01",
       title: "AI AS TRANSLATOR",
-      desc: "Turn raw medical data into plain language instantly. Summaries anyone can act on."
+      desc: "Turn raw medical data into plain-language summaries anyone can act on."
     },
     {
       num: "02",
       title: "SAFETY NET FIRST",
-      desc: "Emergency SOS and accident reporting front-and-center. Never buried in settings."
+      desc: "Emergency SOS and accident reporting are first-class — never buried in settings."
     },
     {
       num: "03",
       title: "ONE ECOSYSTEM",
-      desc: "Appointments, records, checklists, community , one app, one profile, zero switching."
+      desc: "Appointments, reports, checkups, community — one app, one profile, zero switching."
     },
     {
       num: "04",
       title: "ACCESSIBLE BY DEFAULT",
-      desc: "Large targets, clear hierarchy, bottom-anchored navigation , for every user, every situation."
+      desc: "Large targets, clear hierarchy, bottom-anchored nav — for every user, every situation."
+    }
+  ];
+
+  const differentiators = [
+    {
+      title: "AI MEDICAL SUMMARIES",
+      desc: "Competitors show reports. s.e.h.a.t explains them — plain language, action steps."
+    },
+    {
+      title: "ACCIDENT REPORTING",
+      desc: "Report your own emergency or nearby accidents — zero competitors offer this civic feature."
+    },
+    {
+      title: "COMMUNITY + MEMBERSHIP",
+      desc: "Peer health communities and tiered plans create retention transactional platforms can't match."
     }
   ];
 
@@ -616,25 +634,47 @@ const CaseStudy = () => {
 
       {/* 02. PROBLEM SECTION */}
       <section id="problem" className="py-20 max-w-7xl mx-auto px-6 border-b border-neutral-900/40 scroll-mt-16">
-        <span className="text-brand-red text-xs font-bold tracking-[0.2em] mb-3 block">02 / PROBLEM STATEMENT</span>
-        <h2 className="font-bebas text-4xl sm:text-5xl md:text-6xl text-white tracking-wider mb-8 max-w-4xl leading-tight">
-          INDIA'S HEALTHCARE APPS ARE SOLVING THE <span className="text-brand-red">WRONG PROBLEMS.</span>
+
+        {/* Section Label */}
+        <div className="flex items-center gap-3 mb-10">
+          <div className="w-8 h-8 bg-brand-red flex items-center justify-center rounded-sm">
+            <span className="font-bebas text-white text-sm leading-none">02</span>
+          </div>
+          <span className="font-sans text-[10px] font-bold tracking-[0.25em] text-neutral-400 uppercase">Problem Statement</span>
+          <div className="flex-1 h-px bg-neutral-900 ml-2"></div>
+        </div>
+
+        {/* Headline */}
+        <h2 className="font-bebas text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-white tracking-wide leading-[0.92] mb-10 max-w-4xl">
+          INDIA'S HEALTHCARE APPS ARE SOLVING THE{" "}
+          <span className="text-brand-red">WRONG PROBLEMS.</span>
         </h2>
-        
+
         {/* Quote Block */}
-        <div className="border-l-[3px] border-brand-red pl-6 py-2 my-10 max-w-3xl">
-          <p className="font-bebas text-xl sm:text-2xl text-white tracking-wide leading-relaxed uppercase">
-            "COMPETITORS HAVE DIGITISED HEALTHCARE ACCESS , BUT THEY HAVEN'T MADE HEALTHCARE HUMAN. THEY OPTIMISE FOR TRANSACTIONS, NOT FOR THE PERSON IN CRISIS AT 2 AM."
+        <div className="border-l-4 border-brand-red pl-6 py-3 my-12 max-w-4xl">
+          <p className="font-bebas text-xl sm:text-2xl md:text-3xl text-white tracking-wide leading-snug uppercase">
+            "COMPETITORS HAVE DIGITISED HEALTHCARE ACCESS — BUT THEY HAVEN'T MADE HEALTHCARE{" "}
+            <span className="text-brand-red">HUMAN.</span>{" "}
+            THEY OPTIMISE FOR TRANSACTIONS, NOT FOR THE PERSON IN CRISIS AT 2 AM."
           </p>
         </div>
 
         {/* Problem Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {problemPoints.map((point) => (
-            <div key={point.num} className="bg-[#050505] border border-neutral-900 p-6 sm:p-8 hover:border-brand-red/30 transition-colors duration-300">
-              <span className="text-brand-red font-bebas text-xl block mb-4">{point.num}</span>
-              <h3 className="font-sans text-xs font-bold tracking-widest text-white uppercase mb-3">{point.title}</h3>
-              <p className="font-sans text-neutral-400 text-xs sm:text-sm leading-relaxed">{point.desc}</p>
+            <div
+              key={point.num}
+              className="bg-[#0d0d0d] border border-neutral-800/60 rounded-xl p-6 flex flex-col gap-3 hover:border-brand-red/30 transition-colors duration-300"
+            >
+              <span className="font-sans text-[10px] font-bold tracking-[0.2em] text-brand-red uppercase">
+                PROBLEM / {point.num}
+              </span>
+              <h3 className="font-bebas text-lg sm:text-xl text-white tracking-wide leading-tight">
+                {point.title}
+              </h3>
+              <p className="font-sans text-neutral-400 text-xs sm:text-sm leading-relaxed">
+                {point.desc}
+              </p>
             </div>
           ))}
         </div>
@@ -642,19 +682,30 @@ const CaseStudy = () => {
 
       {/* 03. GOALS SECTION */}
       <section id="goals" className="py-20 max-w-7xl mx-auto px-6 border-b border-neutral-900/40 scroll-mt-16">
-        <span className="text-brand-red text-xs font-bold tracking-[0.2em] mb-3 block">03 / GOALS & OBJECTIVES</span>
-        <h2 className="font-bebas text-4xl sm:text-5xl text-white tracking-wider mb-12">THE TARGET BLUEPRINT</h2>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+        {/* Section Label */}
+        <div className="flex items-center gap-3 mb-12">
+          <div className="w-8 h-8 bg-brand-red/10 border border-brand-red/40 rounded-full flex items-center justify-center">
+            <span className="font-bebas text-brand-red text-sm leading-none">03</span>
+          </div>
+          <span className="font-sans text-[10px] font-bold tracking-[0.25em] text-neutral-400 uppercase">Goals & Objectives</span>
+          <div className="flex-1 h-px bg-neutral-900 ml-2"></div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 lg:divide-x lg:divide-neutral-900">
+
           {/* Business Goals */}
-          <div className="space-y-6">
-            <h3 className="font-bebas text-2xl text-brand-red tracking-wider border-b border-neutral-900 pb-3">BUSINESS GOALS</h3>
-            <div className="space-y-6">
+          <div className="pb-12 lg:pb-0 lg:pr-16">
+            <h3 className="font-bebas text-4xl sm:text-5xl text-white tracking-wide mb-1">BUSINESS GOALS</h3>
+            <div className="w-10 h-[3px] bg-brand-red mb-10"></div>
+            <div className="space-y-10">
               {businessGoals.map((goal, idx) => (
-                <div key={idx} className="flex gap-4">
-                  <span className="font-bebas text-neutral-600 text-lg">0{idx+1}</span>
+                <div key={idx} className="flex gap-5 items-start">
+                  <div className="w-8 h-8 shrink-0 rounded-full bg-brand-red/10 border border-brand-red/40 flex items-center justify-center mt-0.5">
+                    <span className="font-bebas text-brand-red text-sm leading-none">{idx + 1}</span>
+                  </div>
                   <div>
-                    <h4 className="font-sans text-xs font-bold tracking-widest text-white uppercase mb-2">{goal.title}</h4>
+                    <h4 className="font-bebas text-lg sm:text-xl text-white tracking-wide leading-tight mb-2">{goal.title}</h4>
                     <p className="font-sans text-neutral-400 text-xs sm:text-sm leading-relaxed">{goal.desc}</p>
                   </div>
                 </div>
@@ -663,66 +714,98 @@ const CaseStudy = () => {
           </div>
 
           {/* User Goals */}
-          <div className="space-y-6">
-            <h3 className="font-bebas text-2xl text-white tracking-wider border-b border-neutral-900 pb-3">USER GOALS</h3>
-            <div className="space-y-6">
+          <div className="pt-12 lg:pt-0 lg:pl-16 border-t border-neutral-900 lg:border-t-0">
+            <h3 className="font-bebas text-4xl sm:text-5xl text-white tracking-wide mb-1">USER GOALS</h3>
+            <div className="w-10 h-[3px] bg-brand-red mb-10"></div>
+            <div className="space-y-10">
               {userGoals.map((goal, idx) => (
-                <div key={idx} className="flex gap-4">
-                  <span className="font-bebas text-neutral-600 text-lg">0{idx+1}</span>
+                <div key={idx} className="flex gap-5 items-start">
+                  <div className="w-8 h-8 shrink-0 rounded-full bg-brand-red/10 border border-brand-red/40 flex items-center justify-center mt-0.5">
+                    <span className="font-bebas text-brand-red text-sm leading-none">{idx + 1}</span>
+                  </div>
                   <div>
-                    <h4 className="font-sans text-xs font-bold tracking-widest text-brand-red uppercase mb-2">{goal.title}</h4>
+                    <h4 className="font-bebas text-lg sm:text-xl text-white tracking-wide leading-tight mb-2">{goal.title}</h4>
                     <p className="font-sans text-neutral-400 text-xs sm:text-sm leading-relaxed">{goal.desc}</p>
                   </div>
                 </div>
               ))}
             </div>
           </div>
+
         </div>
       </section>
 
       {/* 04. USERS SECTION */}
       <section id="users" className="py-20 max-w-7xl mx-auto px-6 border-b border-neutral-900/40 scroll-mt-16">
-        <span className="text-brand-red text-xs font-bold tracking-[0.2em] mb-3 block">04 / TARGET USERS</span>
-        <h2 className="font-bebas text-4xl sm:text-5xl text-white tracking-wider mb-6">THREE PEOPLE. ONE APP FOR ALL OF THEM.</h2>
-        <p className="font-sans text-neutral-400 text-sm sm:text-base mb-12 max-w-2xl leading-relaxed">
-          s.e.h.a.t is designed for the full spectrum of Indian healthcare users , from the digital-native millennial to the elderly parent managing chronic conditions.
+
+        {/* Section Label */}
+        <div className="flex items-center gap-3 mb-10">
+          <div className="w-8 h-8 bg-brand-red/10 border border-brand-red/40 rounded-full flex items-center justify-center">
+            <span className="font-bebas text-brand-red text-sm leading-none">04</span>
+          </div>
+          <span className="font-sans text-[10px] font-bold tracking-[0.25em] text-neutral-400 uppercase">Target Users</span>
+          <div className="flex-1 h-px bg-neutral-900 ml-2"></div>
+        </div>
+
+        {/* Headline */}
+        <h2 className="font-bebas text-5xl sm:text-6xl md:text-7xl leading-[0.95] tracking-wide mb-6">
+          <span className="text-white block">THREE PEOPLE.</span>
+          <span className="text-brand-red block">ONE APP FOR ALL OF THEM.</span>
+        </h2>
+        <p className="font-sans text-neutral-400 text-sm sm:text-base mb-14 max-w-xl leading-relaxed">
+          s.e.h.a.t is designed for the full spectrum of Indian healthcare users — from the digital-native millennial to the elderly parent managing chronic conditions.
         </p>
 
         {/* Persona Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           {personas.map((persona) => (
-            <div key={persona.name} className="bg-[#050505] border border-neutral-900 p-6 sm:p-8 flex flex-col justify-between hover:border-brand-red/30 transition-colors duration-300">
-              <div>
-                {/* Header Profile */}
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="w-12 h-12 rounded-full bg-brand-red/10 border border-brand-red/20 flex items-center justify-center font-bebas text-xl text-brand-red">
-                    {persona.initial}
-                  </div>
-                  <div>
-                    <h3 className="font-sans text-sm font-bold text-white">{persona.name}</h3>
-                    <span className="font-sans text-[9px] font-bold tracking-wider text-neutral-500 uppercase block mt-1">
-                      AGE: {persona.age} &middot; {persona.tagline}
-                    </span>
-                  </div>
-                </div>
+            <div key={persona.name} className="bg-[#0d0d0d] border border-neutral-800/60 rounded-xl p-6 flex flex-col gap-5 hover:border-brand-red/30 transition-colors duration-300">
 
-                {/* Quote */}
-                <p className="font-sans text-neutral-300 text-xs sm:text-sm leading-relaxed italic mb-6">
+              {/* Profile Header */}
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-full bg-brand-red flex items-center justify-center font-bebas text-xl text-white shrink-0">
+                  {persona.initial}
+                </div>
+                <div>
+                  <h3 className="font-bebas text-lg text-white tracking-wide leading-tight">{persona.name}</h3>
+                  <span className="font-sans text-[9px] font-bold tracking-[0.15em] text-neutral-500 uppercase block mt-0.5">
+                    {persona.age} &middot; {persona.tagline}
+                  </span>
+                </div>
+              </div>
+
+              {/* Mission Quote */}
+              <div>
+                <span className="font-sans text-[9px] font-bold tracking-[0.2em] text-brand-red uppercase block mb-2">MISSION</span>
+                <p className="font-sans text-neutral-300 text-xs sm:text-sm leading-relaxed italic">
                   "{persona.quote}"
                 </p>
               </div>
 
-              {/* Targets */}
-              <div className="border-t border-neutral-900/60 pt-6 mt-6">
-                <span className="font-sans text-[9px] font-bold tracking-widest text-brand-red block mb-3 uppercase">USER NEEDS</span>
+              {/* Threats */}
+              <div>
+                <span className="font-sans text-[9px] font-bold tracking-[0.2em] text-neutral-500 uppercase block mb-2">THREATS</span>
                 <div className="flex flex-wrap gap-2">
-                  {persona.targets.map((target) => (
-                    <span key={target} className="text-[9px] font-sans font-bold tracking-widest text-neutral-400 border border-brand-red/20 px-2.5 py-1 rounded">
-                      {target}
+                  {persona.threats.map((threat) => (
+                    <span key={threat} className="text-[9px] font-sans font-bold tracking-wider text-brand-red border border-brand-red/40 bg-brand-red/5 px-2.5 py-1 rounded-full bg-red-900/40">
+                      {threat}
                     </span>
                   ))}
                 </div>
               </div>
+
+              {/* Arsenal */}
+              <div>
+                <span className="font-sans text-[9px] font-bold tracking-[0.2em] text-neutral-500 uppercase block mb-2">ARSENAL</span>
+                <div className="flex flex-wrap gap-2">
+                  {persona.arsenal.map((item) => (
+                    <span key={item} className="text-[9px] font-sans font-bold tracking-wider text-neutral-300 border border-neutral-700 bg-neutral-900/60 px-2.5 py-1 rounded-full">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
             </div>
           ))}
         </div>
@@ -730,68 +813,138 @@ const CaseStudy = () => {
 
       {/* 05. RESEARCH SECTION */}
       <section id="research" className="py-20 max-w-7xl mx-auto px-6 border-b border-neutral-900/40 scroll-mt-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          
+
+        {/* Section Label */}
+        <div className="flex items-center gap-3 mb-10">
+          <div className="w-8 h-8 bg-brand-red/10 border border-brand-red/40 rounded-full flex items-center justify-center">
+            <span className="font-bebas text-brand-red text-sm leading-none">05</span>
+          </div>
+          <span className="font-sans text-[10px] font-bold tracking-[0.25em] text-neutral-400 uppercase">Research Insights</span>
+          <div className="flex-1 h-px bg-neutral-900 ml-2"></div>
+        </div>
+
+        {/* Headline */}
+        <h2 className="font-bebas text-5xl sm:text-6xl md:text-7xl leading-[0.95] tracking-wide mb-6">
+          <span className="text-white block">WHAT PEOPLE ACTUALLY</span>
+          <span className="text-brand-red block">SAID AND DID.</span>
+        </h2>
+        <p className="font-sans text-neutral-400 text-sm sm:text-base mb-14 max-w-xl leading-relaxed">
+          12 user interviews, competitive analysis of Practo/PharmEasy/mFine, contextual observation. Five themes emerged — each a direct design input.
+        </p>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+
           {/* Left: Insights list */}
-          <div className="lg:col-span-7">
-            <span className="text-brand-red text-xs font-bold tracking-[0.2em] mb-3 block">05 / RESEARCH INSIGHTS</span>
-            <h2 className="font-bebas text-4xl sm:text-5xl text-white tracking-wider mb-10">WHAT PEOPLE ACTUALLY SAID AND DID.</h2>
-            
-            <div className="space-y-8">
-              {researchInsights.map((insight, idx) => (
-                <div key={idx} className="flex gap-4">
-                  <span className="font-bebas text-brand-red text-lg">0{idx+1}</span>
-                  <div>
-                    <h3 className="font-sans text-xs font-bold tracking-widest text-white uppercase mb-2">{insight.title}</h3>
-                    <p className="font-sans text-neutral-400 text-xs sm:text-sm leading-relaxed">{insight.desc}</p>
-                  </div>
+          <div className="lg:col-span-6 space-y-8">
+            {researchInsights.map((insight, idx) => (
+              <div key={idx} className="flex gap-5 items-start">
+                <div className="w-8 h-8 shrink-0 rounded-full bg-brand-red/10 border border-brand-red/40 flex items-center justify-center mt-0.5">
+                  <span className="font-bebas text-brand-red text-sm leading-none">0{idx + 1}</span>
                 </div>
-              ))}
-            </div>
+                <div>
+                  <h3 className="font-bebas text-lg sm:text-xl text-white tracking-wide leading-tight mb-1.5">{insight.title}</h3>
+                  <p className="font-sans text-neutral-400 text-xs sm:text-sm leading-relaxed">{insight.desc}</p>
+                </div>
+              </div>
+            ))}
           </div>
 
-          {/* Right: Callout block */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="bg-brand-red/5 border border-brand-red/20 p-8 rounded-none relative">
-              <span className="font-sans text-[10px] font-bold tracking-[0.2em] text-brand-red uppercase block mb-4">THE STRATEGIC OPENING</span>
-              <p className="font-bebas text-2xl text-white tracking-wide leading-tight uppercase mb-6">
-                NO INDIAN HEALTHCARE APP OWNS THE INTERSECTION OF AI-POWERED CLARITY AND EMERGENCY PREPAREDNESS. THIS GAP IS s.e.h.a.t'S STRATEGIC OPENING.
+          {/* Right: Callout cards */}
+          <div className="lg:col-span-6 space-y-4 self-start">
+
+            {/* Red opportunity card */}
+            <div className="bg-brand-red rounded-xl p-8 relative overflow-hidden">
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.08)_0%,transparent_60%)] pointer-events-none"></div>
+              <span className="font-sans text-[9px] font-bold tracking-[0.25em] text-white/60 uppercase block mb-4">KEY OPPORTUNITY SPACE</span>
+              <p className="font-bebas text-2xl sm:text-3xl text-white tracking-wide leading-snug uppercase">
+                NO INDIAN HEALTHCARE APP OWNS THE INTERSECTION OF{" "}
+                <span className="underline underline-offset-4 decoration-white/60">AI-POWERED CLARITY</span>{" "}
+                AND{" "}
+                <span className="underline underline-offset-4 decoration-white/60">EMERGENCY PREPAREDNESS.</span>{" "}
+                THIS GAP IS S.E.H.A.T'S STRATEGIC OPENING.
               </p>
-              
-              <div className="border-t border-brand-red/10 pt-6 mt-6">
-                <span className="font-sans text-[9px] font-bold tracking-widest text-brand-red block mb-3 uppercase">RESEARCH METHODS</span>
-                <span className="font-sans text-[10px] font-bold tracking-widest text-neutral-300 uppercase block">
-                  USER INTERVIEWS &bull; COMPETITIVE ANALYSIS &bull; CARD SORTING &bull; USABILITY TESTING
-                </span>
+            </div>
+
+            {/* Research methods card */}
+            <div className="bg-[#0d0d0d] border border-neutral-800/60 rounded-xl p-6">
+              <span className="font-sans text-[9px] font-bold tracking-[0.25em] text-neutral-500 uppercase block mb-4">RESEARCH METHODS USED</span>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  "USER INTERVIEWS (N=12)",
+                  "COMPETITIVE ANALYSIS",
+                  "CONTEXTUAL OBSERVATION",
+                  "AFFINITY MAPPING",
+                  "APP STORE MINING",
+                  "USABILITY BENCHMARKING"
+                ].map((method) => (
+                  <span key={method} className="text-[9px] font-sans font-bold tracking-wider text-brand-red border border-brand-red/40 bg-brand-red/5 px-2.5 py-1 rounded-full">
+                    {method}
+                  </span>
+                ))}
               </div>
             </div>
-          </div>
 
+          </div>
         </div>
       </section>
 
       {/* 06. SOLUTION SECTION */}
       <section id="solution" className="py-20 max-w-7xl mx-auto px-6 border-b border-neutral-900/40 scroll-mt-16">
-        <span className="text-brand-red text-xs font-bold tracking-[0.2em] mb-3 block">06 / SOLUTION STRATEGY</span>
-        <h2 className="font-bebas text-4xl sm:text-5xl md:text-6xl text-white tracking-wider mb-8 max-w-4xl leading-tight">
-          THE ANSWER WASN'T MORE FEATURES. <span className="text-brand-red">IT WAS THE RIGHT ONES.</span>
+
+        {/* Section Label */}
+        <div className="flex items-center gap-3 mb-10">
+          <div className="w-8 h-8 bg-brand-red/10 border border-brand-red/40 rounded-full flex items-center justify-center">
+            <span className="font-bebas text-brand-red text-sm leading-none">06</span>
+          </div>
+          <span className="font-sans text-[10px] font-bold tracking-[0.25em] text-neutral-400 uppercase">Solution Strategy</span>
+          <div className="flex-1 h-px bg-neutral-900 ml-2"></div>
+        </div>
+
+        {/* Headline */}
+        <h2 className="font-bebas text-5xl sm:text-6xl md:text-7xl leading-[0.95] tracking-wide mb-6">
+          <span className="text-white block">THE ANSWER WASN'T MORE FEATURES.</span>
+          <span className="text-brand-red block">IT WAS THE RIGHT ONES.</span>
         </h2>
-        <p className="font-sans text-neutral-400 text-sm sm:text-base mb-12 max-w-2xl leading-relaxed">
+        <p className="font-sans text-neutral-400 text-sm sm:text-base mb-14 max-w-xl leading-relaxed">
           Built on a single thesis: healthcare apps should reduce cognitive load, not add to it. Every feature simplifies something complex or responds to something urgent.
         </p>
 
         {/* Pillars Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
           {solutionPillars.map((pillar) => (
-            <div key={pillar.num} className="bg-[#050505] border border-neutral-900 p-6 flex flex-col justify-between hover:border-brand-red/30 transition-colors duration-300">
-              <div>
-                <span className="text-brand-red font-bebas text-lg block mb-4">{pillar.num}</span>
-                <h3 className="font-sans text-xs font-bold tracking-widest text-white uppercase mb-3">{pillar.title}</h3>
-              </div>
-              <p className="font-sans text-neutral-400 text-xs sm:text-sm leading-relaxed mt-4">{pillar.desc}</p>
+            <div key={pillar.num} className="bg-[#0d0d0d] border border-neutral-800/60 rounded-xl p-6 flex flex-col gap-3 hover:border-brand-red/40 transition-colors duration-300">
+              <span className="font-sans text-[9px] font-bold tracking-[0.2em] text-brand-red uppercase">
+                PILLAR / {pillar.num}
+              </span>
+              <h3 className="font-bebas text-xl text-white tracking-wide leading-tight">
+                {pillar.title}
+              </h3>
+              <p className="font-sans text-neutral-400 text-xs sm:text-sm leading-relaxed">
+                {pillar.desc}
+              </p>
             </div>
           ))}
         </div>
+
+        {/* Differentiators Panel */}
+        <div className="bg-[#0d0d0d] border border-neutral-800/60 rounded-xl p-8">
+          <span className="font-sans text-[9px] font-bold tracking-[0.25em] text-neutral-500 uppercase block mb-8">
+            KEY DIFFERENTIATORS VS. PRACTO &amp; PHARMEASY
+          </span>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:divide-x md:divide-neutral-800/60">
+            {differentiators.map((diff, idx) => (
+              <div key={idx} className={idx > 0 ? "md:pl-8" : ""}>
+                <h4 className="font-bebas text-lg text-brand-red tracking-wide leading-tight mb-2">
+                  {diff.title}
+                </h4>
+                <p className="font-sans text-neutral-400 text-xs sm:text-sm leading-relaxed">
+                  {diff.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
       </section>
 
       {/* 07. FEATURES SECTION */}
@@ -1040,7 +1193,7 @@ const CaseStudy = () => {
           {challenges.map((challenge, idx) => (
             <div 
               key={idx} 
-              className="bg-[#050505] border border-neutral-900/80 rounded-2xl p-8 hover:border-brand-red/35 transition-all duration-300 flex flex-col gap-6"
+              className="bg-[#121212] border border-neutral-900/80 rounded-2xl p-8 hover:border-brand-red/35 transition-all duration-300 flex flex-col gap-6"
             >
               {/* Header inside card */}
               <div className="flex items-center gap-4">
@@ -1115,7 +1268,7 @@ const CaseStudy = () => {
         {/* Metrics Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
           {metrics.map((m, idx) => (
-            <div key={idx} className="bg-[#050505] border border-neutral-900 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+            <div key={idx} className="bg-[#121212] border border-neutral-900 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
               <span className="font-sans text-5xl sm:text-6xl text-brand-red font-black tracking-tight mb-4 block">
                 {m.num}
               </span>
@@ -1134,19 +1287,19 @@ const CaseStudy = () => {
 
         {/* Narrative outcomes cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="border border-brand-red/20 bg-neutral-950/20 rounded-2xl p-8 hover:border-brand-red/35 transition-all duration-300">
+          <div className="border border-brand-red/20 bg-[#121212] rounded-2xl p-8 hover:border-brand-red/35 transition-all duration-300">
             <h4 className="font-bebas text-xl text-white tracking-wider mb-4">USER TRUST &amp; CONFIDENCE</h4>
             <p className="font-sans text-neutral-450 text-xs sm:text-sm leading-relaxed">
               Participants reported significantly higher confidence , 78% felt 'informed enough not to immediately call a doctor' after seeing a simplified report.
             </p>
           </div>
-          <div className="border border-brand-red/20 bg-neutral-950/20 rounded-2xl p-8 hover:border-brand-red/35 transition-all duration-300">
+          <div className="border border-brand-red/20 bg-[#121212] rounded-2xl p-8 hover:border-brand-red/35 transition-all duration-300">
             <h4 className="font-bebas text-xl text-white tracking-wider mb-4">EMERGENCY FEATURE ADOPTION</h4>
             <p className="font-sans text-neutral-450 text-xs sm:text-sm leading-relaxed">
               Accident reporting rated highest in 'would actually use' intent , 86% said it addressed a fear no app had ever solved.
             </p>
           </div>
-          <div className="border border-brand-red/20 bg-neutral-950/20 rounded-2xl p-8 hover:border-brand-red/35 transition-all duration-300">
+          <div className="border border-brand-red/20 bg-[#121212] rounded-2xl p-8 hover:border-brand-red/35 transition-all duration-300">
             <h4 className="font-bebas text-xl text-white tracking-wider mb-4">RETENTION POTENTIAL</h4>
             <p className="font-sans text-neutral-450 text-xs sm:text-sm leading-relaxed">
               Community drove highest dwell time , 6.2 min/session vs. 2.1 min for non-community apps. Emotional engagement is the retention engine.
@@ -1178,7 +1331,7 @@ const CaseStudy = () => {
           {futurePlans.map((plan, idx) => (
             <div 
               key={idx} 
-              className="bg-[#050505] border border-neutral-900/80 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center gap-6 hover:border-brand-red/30 transition-all duration-300"
+              className="bg-[#121212] border border-neutral-900/80 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center gap-6 hover:border-brand-red/30 transition-all duration-300"
             >
               {/* Version Pill */}
               <div className="flex-shrink-0 border border-brand-red/40 px-4 py-2 rounded-full text-brand-red text-[10px] font-bold tracking-widest uppercase bg-transparent w-fit md:text-center md:min-w-[140px]">

@@ -321,10 +321,10 @@ const Home = () => {
                 </p>
               </div>
               <p className="font-sans text-xs text-neutral-600 italic tracking-wide">
-                2026 &nbsp;|&nbsp; UI Design
+                2026 &nbsp;|&nbsp; Healthcare App
               </p>
               <div className="flex flex-wrap gap-x-4 gap-y-2 items-center font-sans text-sm font-bold text-neutral-300">
-                {["UI DESIGN", "DESIGN SYSTEM"].map((tag, i, arr) => (
+                {["UI DESIGN", "UX RESEARCH","DESIGN SYSTEM"].map((tag, i, arr) => (
                   <React.Fragment key={tag}>
                     <span>{tag}</span>
                     {i < arr.length - 1 && <span className="text-brand-red">|</span>}
@@ -484,7 +484,7 @@ const Home = () => {
                   Like Batman building Gotham's defenses one blueprint at a time, build interfaces layer by layer from deep user research to pixel perfect execution
                 </p>
                 <p>
-                  I don't just design screens. I craft systems. I design stories. Ever project is a mission.
+                  I don't just design screens. I craft systems. I design stories. Every project is a mission.
                 </p>
               </div>
 
@@ -497,7 +497,7 @@ const Home = () => {
                   "PROTOTYPING",
                   "DESIGN SYSTEMS",
                   "MOTION DESIGN",
-                  "PRODUCT",
+                  "CREATIVE STARTEGY",
                   "PRODUCT THINKING"
                 ].map((tag) => (
                   <span key={tag} className="text-[10px] font-sans font-bold tracking-widest text-neutral-400 border border-brand-red/30 bg-neutral-950/20 px-3.5 py-2 rounded-full hover:border-brand-red/60 transition-colors duration-300">
